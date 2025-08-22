@@ -1,0 +1,69 @@
+{
+  "name": "agentic-design",
+  "version": "1.0.0",
+  "description": "AI-plus-human, Figma-first design pipeline that transforms UX analytics into actionable design mockups",
+  "main": "dist/index.js",
+  "bin": {
+    "agentic-design": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "dev:watch": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "jest",
+    "test:unit": "jest --testMatch='**/tests/unit/**/*.test.ts'",
+    "test:integration": "jest --testMatch='**/tests/integration/**/*.test.ts'",
+    "lint": "eslint src/**/*.ts",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "setup": "npm install && npm run dev test",
+    "dev:test": "npm run dev test",
+    "dev:run": "npm run dev run",
+    "dev:quiet": "npm run dev run -- --mode quiet",
+    "dev:mock": "npm run dev run -- --mock",
+    "dev:stage": "npm run dev stage --",
+    "dev:health": "npm run typecheck && npm run dev:test",
+    "pipeline:test": "npm run dev test",
+    "pipeline:run": "npm run dev run",
+    "pipeline:mock": "npm run dev run -- --mock",
+    "stage:list": "tsx src/index.ts stage list",
+    "stage:run": "tsx src/index.ts stage run",
+    "stage:run-all": "tsx src/index.ts stage run-all",
+    "stage:run-from": "tsx src/index.ts stage run-from",
+    "workspace:open": "code agentic-design.code-workspace"
+  },
+  "keywords": [
+    "ux",
+    "design",
+    "ai",
+    "figma",
+    "fullstory",
+    "analytics",
+    "mockups"
+  ],
+  "author": "Agentic Design Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.5.0",
+    "chalk": "^5.3.0",
+    "ora": "^7.0.1",
+    "dotenv": "^16.3.1",
+    "commander": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.5.0",
+    "@typescript-eslint/eslint-plugin": "^6.4.0",
+    "@typescript-eslint/parser": "^6.4.0",
+    "eslint": "^8.47.0",
+    "jest": "^29.6.2",
+    "@types/jest": "^29.5.4",
+    "ts-jest": "^29.1.1",
+    "tsx": "^4.0.0",
+    "typescript": "^5.1.6"
+  }
+}
