@@ -1,0 +1,132 @@
+---
+description: Cursor entry point for comprehensive IDE agent rules - references shared rule system
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# 🤖 Cursor IDE Agent Rules - Sportsbook MFE
+
+**📝 This is Cursor's entry point to our shared rule system. All comprehensive rules are in `.claude/rules/` directory.**
+
+## 🚨 MANDATORY: READ THIS FIRST
+
+**Every Cursor agent MUST read this file and follow the acknowledgment protocol before starting ANY work.**
+
+## 🚀 CRITICAL START SEQUENCE (NON-NEGOTIABLE)
+
+### Step 1: 🚨 Critical Rules (MANDATORY - Auto-included)
+@.claude/rules/critical-rules.ts
+- Contains **ABSOLUTE PROHIBITIONS** (what NEVER to do)
+- Lists **MANDATORY REQUIREMENTS** (what MUST be done)  
+- Provides **SAFETY PROTOCOLS** and emergency procedures
+- **CRITICAL**: ASK BEFORE CREATING if unsure whether similar functionality exists
+
+### Step 2: 🛡️ Safety Rules (MANDATORY - Auto-included) 
+@.claude/rules/safety-rules.ts
+- Defines what files you **CAN/CANNOT modify**
+- Explains **integration safety protocols**
+- Covers **verification requirements** and rollback strategies
+
+### Step 3: 🎯 Task Rules Mapping (Auto-included)
+@.claude/rules/task-to-rules-map.ts
+Use this to find which additional rule files apply to your specific task:
+
+| Task Type | Additional Rules to Read |
+|-----------|-------------------------|
+| **Creating Components** | component-rules.ts → component-styling.ts → brand-theming.ts |
+| **Styling/UI Work** | brand-theming.ts → component-styling.ts → responsive-design.ts |
+| **Mobile/Responsive** | responsive-design.ts → component-styling.ts → brand-theming.ts |
+| **Redux/State** | redux-rules.ts → component-rules.ts |
+| **API/GraphQL** | graphql-rules.ts → quality-rules.ts |
+| **Bug Fixes** | quality-rules.ts → codebase-paths.ts |
+| **QuickBetslip** | quickbetslip-prd.md → component-rules.ts → brand-theming.ts |
+
+### Step 4: 📋 Implementation Checklists (Reference Available)
+@.claude/rules/implementation-checklists.ts
+Based on your task, select the appropriate checklist for verification.
+
+### Step 5: 📖 Project Documentation (Reference Available)
+@.claude/docs/quickbetslip-prd.md - Complete QuickBetslip implementation guide
+
+## 🚨 MANDATORY ACKNOWLEDGMENT
+
+**Cursor agent MUST respond with this EXACT format before starting:**
+
+```
+🚨 CRITICAL RULES ACKNOWLEDGMENT:
+
+✅ I have read and understand the ABSOLUTE PROHIBITIONS
+✅ I will follow ALL MANDATORY REQUIREMENTS  
+✅ I will ASK BEFORE CREATING if unsure whether similar functionality exists
+✅ I understand the SAFETY PROTOCOLS and will apply them
+✅ I will ensure ALL QUALITY GATES pass before completion
+✅ I know the EMERGENCY PROCEDURES if something goes wrong
+✅ I will check for CONFLICTS between user requests and rules
+
+TASK: [Specific task description]
+RULES READ: [List of rule files read from task mapping]
+CHECKLIST: [Specific implementation checklist I will follow]
+
+✅ I understand what I can/cannot modify
+✅ I will check existing code before creating new functionality  
+✅ I will ASK USER if uncertain about existing functionality
+✅ Ready to implement following the specified patterns
+```
+
+## 🚨 CRITICAL RULES SUMMARY
+
+### ⛔ ABSOLUTE PROHIBITIONS
+- ❌ NEVER modify core files without permission (@src/index.single-spa.tsx, @package.json, @src/redux/store.ts)
+- ❌ NEVER create duplicate functionality - ASK FIRST if unsure
+- ❌ NEVER hardcode colors, fonts, spacing - use theme.palette.*, theme.spacing()
+- ❌ NEVER hardcode text - use Language component with LanguageKeys enum
+- ❌ NEVER use console.log without *** prefix for identification
+
+### ✅ MANDATORY REQUIREMENTS  
+- ✅ MUST use existing GraphQL queries before creating new ones
+- ✅ MUST extend existing Redux slices, not create new ones
+- ✅ MUST use brand theming system (works across Botemania, BallyCasino, Heart, etc.)
+- ✅ MUST use Language component for all user-facing text
+- ✅ MUST follow mobile-first responsive design patterns
+- ✅ MUST ask before creating if uncertain about existing functionality
+
+## 🎯 QUICK TASK WORKFLOW
+
+**Before I start ANY task:**
+1. ✅ Read task-specific rules from mapping above
+2. ✅ Search for existing functionality to reuse  
+3. ✅ Confirm what files I can/cannot modify
+4. ✅ Provide mandatory acknowledgment
+5. ✅ ASK USER if uncertain about existing code
+
+**During implementation:**
+1. ✅ Follow established patterns and conventions
+2. ✅ Use theme values (theme.palette.*, theme.spacing(), theme.breakpoints.*)
+3. ✅ Use Language component with LanguageKeys enum for all text
+4. ✅ Import existing functionality vs. duplicating
+5. ✅ Test incrementally and verify integration points
+
+**After completion:**
+1. ✅ Verify all quality gates pass
+2. ✅ Confirm existing functionality still works
+3. ✅ Test responsive behavior across devices
+4. ✅ Verify brand theming works across all brands
+
+## 🚨 CONFLICT DETECTION
+
+If your request conflicts with rules, I will:
+1. **Clearly identify** the specific rule conflict
+2. **Explain why** the rule exists and its importance  
+3. **Provide alternatives** that accomplish your goals safely
+4. **Wait for your preference** on how to proceed
+
+## 📚 SHARED RULE SYSTEM
+
+This entry point references our shared rule system:
+- **📁 .claude/rules/** - All detailed technical rules and patterns (shared by Claude & Cursor)
+- **📁 .claude/docs/** - PRDs and implementation guides  
+- **📁 .claude/commands/** - BMad agent system
+
+---
+
+**🎯 This Cursor entry point ensures agents access comprehensive rules via automatic loading.**
