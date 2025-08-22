@@ -1,0 +1,200 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"workbench.colorCustomizations": {
+			"titleBar.activeBackground": "#416c7c",
+			"activityBar.background": "#45acc1b6",
+			"titleBar.inactiveBackground": "#38a1a1",
+			"activityBar.inbackground": "#F4D03Fb6"
+		},
+		"typescript.preferences.includePackageJsonAutoImports": "auto",
+		"typescript.suggest.autoImports": true,
+		"typescript.updateImportsOnFileMove.enabled": "always",
+		"editor.formatOnSave": true,
+		"editor.codeActionsOnSave": {
+			"source.organizeImports": "explicit",
+			"source.fixAll.eslint": "explicit"
+		},
+		"files.exclude": {
+			"**/node_modules": true,
+			"**/dist": true,
+			"**/.git": true,
+			"**/.DS_Store": true,
+			"**/Thumbs.db": true
+		},
+		"search.exclude": {
+			"**/node_modules": true,
+			"**/dist": true
+		},
+		"files.watcherExclude": {
+			"**/node_modules/**": true,
+			"**/dist/**": true
+		},
+		"terminal.integrated.cwd": "${workspaceFolder}",
+		"terminal.integrated.defaultProfile.osx": "zsh",
+		"npm.enableRunFromFolder": false,
+		"npm.autoDetect": "off",
+		"typescript.tsc.autoDetect": "off",
+		"task.autoDetect": "off",
+		"task.quickOpen.history": 0,
+		"debug.console.fontSize": 14,
+		"editor.rulers": [
+			80,
+			100
+		],
+		"files.trimTrailingWhitespace": true,
+		"files.insertFinalNewline": true,
+		"typescript.preferences.importModuleSpecifier": "relative",
+		"editor.fontFamily": "'SF Mono', Menlo, Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace",
+		"editor.fontSize": 14,
+		"editor.lineHeight": 1.6,
+		"editor.cursorBlinking": "smooth",
+		"editor.cursorSmoothCaretAnimation": "on"
+	},
+	"extensions": {
+		"recommendations": [
+			"ms-vscode.vscode-typescript-next",
+			"esbenp.prettier-vscode",
+			"ms-vscode.vscode-json",
+			"ms-vscode.vscode-eslint",
+			"bradlc.vscode-tailwindcss",
+			"ms-vscode.vscode-npm-scripts",
+			"formulahendry.auto-rename-tag",
+			"christian-kohler.path-intellisense",
+			"ms-vscode.vscode-todo-highlight"
+		]
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "🚀 Start Development Server",
+				"type": "npm",
+				"script": "dev:watch",
+				"group": "build",
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": false,
+					"panel": "shared",
+					"showReuseMessage": true,
+					"clear": false
+				},
+				"problemMatcher": [
+					"$tsc-watch"
+				]
+			},
+			{
+				"label": "🧪 Test Pipeline Setup",
+				"type": "npm",
+				"script": "dev:test",
+				"group": "test",
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": true,
+					"panel": "shared"
+				}
+			},
+			{
+				"label": "🎯 Run Pipeline Simulation",
+				"type": "npm",
+				"script": "dev:run",
+				"group": "build",
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": true,
+					"panel": "shared"
+				}
+			},
+			{
+				"label": "🔍 Type Check",
+				"type": "npm",
+				"script": "typecheck",
+				"group": "build",
+				"presentation": {
+					"echo": true,
+					"reveal": "silent",
+					"focus": false,
+					"panel": "shared"
+				},
+				"problemMatcher": [
+					"$tsc"
+				]
+			},
+			{
+				"label": "🏗️ Build Production",
+				"type": "npm",
+				"script": "build",
+				"group": "build",
+				"presentation": {
+					"echo": true,
+					"reveal": "silent",
+					"focus": false,
+					"panel": "shared"
+				},
+				"problemMatcher": [
+					"$tsc"
+				]
+			},
+			{
+				"label": "🧹 Clean Build",
+				"type": "npm",
+				"script": "clean",
+				"group": "build",
+				"presentation": {
+					"echo": true,
+					"reveal": "silent",
+					"focus": false,
+					"panel": "shared"
+				}
+			}
+		]
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "🚀 Launch Pipeline",
+				"type": "node",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/index.ts",
+				"args": [
+					"run"
+				],
+				"runtimeArgs": [
+					"-r",
+					"tsx/cjs"
+				],
+				"console": "integratedTerminal",
+				"internalConsoleOptions": "neverOpen",
+				"env": {
+					"NODE_ENV": "development"
+				}
+			},
+			{
+				"name": "🧪 Debug Test",
+				"type": "node",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/index.ts",
+				"args": [
+					"test"
+				],
+				"runtimeArgs": [
+					"-r",
+					"tsx/cjs"
+				],
+				"console": "integratedTerminal",
+				"internalConsoleOptions": "neverOpen",
+				"env": {
+					"NODE_ENV": "development"
+				}
+			}
+		]
+	}
+}
