@@ -12,8 +12,10 @@ export function getEnvironmentConfig(): EnvironmentConfig {
       ...(process.env.FULLSTORY_SEGMENT_ID && { segmentId: process.env.FULLSTORY_SEGMENT_ID })
     },
     ai: {
-      provider: process.env.AI_PROVIDER || 'openai',
-      apiKey: process.env.OPENAI_API_KEY || process.env.AI_API_KEY || ''
+      provider: process.env.AI_PROVIDER || 'ballys-gateway',
+      apiKey: process.env.AI_API_KEY || process.env.OPENAI_API_KEY || '',
+      baseUrl: process.env.AI_BASE_URL || 'https://genaigateway.ballys.tech',
+      model: process.env.AI_MODEL || 'eit_gpt41nano' // Default to GPT 4.1 Nano for better compatibility
     },
     figma: {
       accessToken: process.env.FIGMA_ACCESS_TOKEN || '',

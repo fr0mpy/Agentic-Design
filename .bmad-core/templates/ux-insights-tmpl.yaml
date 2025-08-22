@@ -1,0 +1,99 @@
+---
+template_id: ux-insights-tmpl
+template_name: UX Insights Analysis Report
+version: 1.0
+bmad_compatible: true
+sections:
+  analysis_summary:
+    title: "📊 Analysis Summary"
+    fields:
+      - data_timeframe: "Time period analyzed"
+      - total_events: "Total events processed"
+      - unique_sessions: "Unique sessions analyzed"
+      - primary_page: "Primary page analyzed" 
+      - primary_element: "Primary element focus"
+  
+  key_findings:
+    title: "🔍 Key Findings"
+    fields:
+      - rage_click_rate: "Overall rage click rate (%)"
+      - most_problematic_element: "Element with highest issues"
+      - affected_user_count: "Total users impacted"
+      - critical_issues_count: "Number of critical issues"
+
+  detailed_insights:
+    title: "💡 Detailed Insights"
+    repeatable: true
+    fields:
+      - issue_title: "Issue description"
+      - severity: "CRITICAL|HIGH|MEDIUM|LOW"
+      - evidence: "Supporting data"
+      - affected_users: "Number of users impacted"
+      - element: "Affected element"
+      - behavioral_explanation: "Why users exhibit this behavior"
+      - recommendation: "Specific action to resolve"
+      - priority_score: "Impact score (1-10)"
+
+  recommendations:
+    title: "🎯 Prioritized Recommendations"
+    fields:
+      - immediate_actions: "Actions to take immediately"
+      - short_term_improvements: "Improvements for next sprint"
+      - long_term_considerations: "Strategic UX improvements"
+      - testing_suggestions: "A/B tests to validate fixes"
+
+  metrics_to_track:
+    title: "📈 Success Metrics"
+    fields:
+      - primary_kpis: "Key metrics to monitor post-implementation"
+      - baseline_values: "Current baseline measurements"
+      - target_improvements: "Expected improvement targets"
+      - monitoring_frequency: "How often to re-measure"
+
+output_format: |
+  # UX Behavior Analysis Report
+  *Generated from FullStory data analysis*
+  
+  ## 📊 Analysis Summary
+  - **Data Timeframe**: {data_timeframe}
+  - **Total Events**: {total_events}
+  - **Unique Sessions**: {unique_sessions}
+  - **Primary Page**: {primary_page}
+  - **Primary Element**: {primary_element}
+  
+  ## 🔍 Key Findings
+  - **Rage Click Rate**: {rage_click_rate}%
+  - **Most Problematic Element**: {most_problematic_element}
+  - **Users Impacted**: {affected_user_count}
+  - **Critical Issues**: {critical_issues_count}
+  
+  ## 💡 Detailed Insights
+  {#detailed_insights}
+  ### {issue_title} ({severity})
+  - **Evidence**: {evidence}
+  - **Users Affected**: {affected_users}
+  - **Element**: {element}
+  - **Why This Happens**: {behavioral_explanation}
+  - **Recommendation**: {recommendation}
+  - **Priority Score**: {priority_score}/10
+  
+  {/detailed_insights}
+  
+  ## 🎯 Prioritized Recommendations
+  ### Immediate Actions
+  {immediate_actions}
+  
+  ### Short-term Improvements  
+  {short_term_improvements}
+  
+  ### Long-term Considerations
+  {long_term_considerations}
+  
+  ### Testing Suggestions
+  {testing_suggestions}
+  
+  ## 📈 Success Metrics
+  - **Primary KPIs**: {primary_kpis}
+  - **Baseline Values**: {baseline_values}
+  - **Target Improvements**: {target_improvements}
+  - **Monitoring Frequency**: {monitoring_frequency}

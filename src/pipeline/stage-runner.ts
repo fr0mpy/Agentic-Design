@@ -2,6 +2,7 @@ import { PipelineContext, StageFunction } from '../types';
 import { logger } from '../utils/logger';
 import { getEnvironmentConfig } from '../config/environment';
 import { ingestFullStoryData } from './stages/fullstory-ingest';
+import { analyzeBehavior } from './stages/behavior-analysis';
 
 export interface StageDefinition {
   id: string;
@@ -23,17 +24,8 @@ export const STAGES: Record<string, StageDefinition> = {
   'analyze-behavior': {
     id: 'analyze-behavior',
     name: 'STAGE 02: Analyse User Behaviour (AI)',
-    description: 'Analyze user behavior patterns and identify issues',
-    handler: async (context) => {
-      // Mock implementation for now
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      return {
-        ...context,
-        insights: [
-          { issue: 'High rage click rate on submit button', evidence: `${context.rawData.events.length} events analyzed` }
-        ]
-      };
-    },
+    description: 'Analyze user behavior patterns and identify issues using BMad UX Behavior Analyst',
+    handler: analyzeBehavior,
     dependencies: ['fullstory-ingest']
   },
   'suggest-solutions': {
@@ -182,6 +174,9 @@ export class StageRunner {
           }
         };
         this.context = await stage.handler(this.context, config);
+      } else if (stageId === 'analyze-behavior') {
+        // Pass environment config to behavior analysis for AI Gateway access
+        this.context = await stage.handler(this.context, this.envConfig);
       } else {
         // Run other stages normally
         this.context = await stage.handler(this.context, config);
