@@ -1,5 +1,5 @@
 import dotenv from 'dotenv';
-import { EnvironmentConfig } from '../types';
+import { BallysAIModel, EnvironmentConfig } from '../types';
 
 // Load environment variables
 dotenv.config();
@@ -15,7 +15,7 @@ export function getEnvironmentConfig(): EnvironmentConfig {
       provider: process.env.AI_PROVIDER || 'ballys-gateway',
       apiKey: process.env.AI_API_KEY || process.env.OPENAI_API_KEY || '',
       baseUrl: process.env.AI_BASE_URL || 'https://genaigateway.ballys.tech',
-      model: process.env.AI_MODEL || 'eit_gpt41nano' // Default to GPT 4.1 Nano for better compatibility
+      model: process.env.AI_MODEL as BallysAIModel || 'eit_claudesonnet4' // Default to GPT 4.1 Nano for better compatibility
     },
     figma: {
       accessToken: process.env.FIGMA_ACCESS_TOKEN || '',
@@ -51,7 +51,7 @@ export function validateEnvironmentConfig(config: EnvironmentConfig, requireAll:
   // Check AI configuration only if requireAll is true
   if (requireAll) {
     if (!config.ai.apiKey) missing.push('AI_API_KEY or OPENAI_API_KEY');
-    
+
     // Check Figma configuration
     if (!config.figma.accessToken || config.figma.accessToken === 'your_figma_personal_access_token') {
       if (config.figma.accessToken === 'your_figma_personal_access_token') {

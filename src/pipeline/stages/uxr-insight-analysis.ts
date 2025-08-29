@@ -1,9 +1,8 @@
 import { PipelineContext, Insight, StageFunction, UXEvent, EnvironmentConfig } from '../../types';
 import { logger } from '../../utils/logger';
 import { AIGatewayService } from '../../services/ai-gateway';
-import { UXBehaviorAnalyst } from '../../services/ux-behavior-analyst';
 
-export const analyzeBehavior: StageFunction = async (context: PipelineContext, config?: EnvironmentConfig): Promise<PipelineContext> => {
+export const runUxrInsightAnalysis: StageFunction = async (context: PipelineContext, config?: EnvironmentConfig, _options?: any): Promise<PipelineContext> => {
   const startTime = Date.now();
   
   try {
@@ -34,18 +33,16 @@ export const analyzeBehavior: StageFunction = async (context: PipelineContext, c
         model: config.ai.model || 'eit_claudesonnet4'
       });
       
-      const uxAnalyst = new UXBehaviorAnalyst(aiService);
-      
       try {
         // Get baseline analysis first
         const baselineInsights = await performBehaviorAnalysis(events, page, element);
         
         // Enhance with AI analysis
-        insights = await uxAnalyst.enhanceInsights(baselineInsights, events);
+        insights = await enhanceInsightsWithAI(aiService, baselineInsights, events);
         
         // If AI enhancement fails, try direct AI analysis
         if (insights.length === 0) {
-          insights = await uxAnalyst.analyzeBehaviorWithAI(events, page, element);
+          insights = await analyzeBehaviorWithAI(aiService, events, page, element);
         }
         
         // Fallback to baseline if AI completely fails
@@ -243,6 +240,107 @@ function generateFallbackInsights(context: PipelineContext): PipelineContext {
       }
     }
   };
+}
+
+async function enhanceInsightsWithAI(aiService: AIGatewayService, baselineInsights: Insight[], events: UXEvent[]): Promise<Insight[]> {
+  try {
+    const prompt = `
+You are Dr. Alex Chen, a senior UX behavior analyst specializing in user friction identification.
+
+Analyze these behavioral insights and enhance them with deeper psychological understanding:
+
+Baseline Insights:
+${baselineInsights.map((insight, i) => `${i + 1}. ${insight.issue}\n   Evidence: ${insight.evidence}`).join('\n')}
+
+Raw Events Data:
+${events.slice(0, 5).map(e => `- ${e.element} (${e.clickCount} clicks, rage: ${e.rage})`).join('\n')}
+
+Please enhance each insight with:
+1. Behavioral explanation (why users are struggling)
+2. Severity assessment (CRITICAL/HIGH/MEDIUM/LOW)
+3. Psychological factors at play
+4. Specific recommendations
+
+Format as JSON array of enhanced insights.`;
+
+    const response = await aiService.generateCompletion('You are Dr. Alex Chen, a senior UX behavior analyst specializing in user friction identification.', prompt);
+    
+    // Try to parse the response as JSON
+    let enhancedInsights: any[] = [];
+    try {
+      enhancedInsights = JSON.parse(response);
+    } catch {
+      // If JSON parsing fails, return baseline insights
+      return baselineInsights;
+    }
+
+    return enhancedInsights.map((enhanced, index) => ({
+      ...baselineInsights[index] || { issue: 'Unknown issue', evidence: 'AI analysis' },
+      severity: enhanced.severity || 'MEDIUM',
+      recommendation: enhanced.recommendation,
+      behavioralExplanation: enhanced.behavioralExplanation,
+      priorityScore: enhanced.priorityScore || 5
+    }));
+    
+  } catch (error) {
+    logger.warn(`AI insight enhancement failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    return baselineInsights;
+  }
+}
+
+async function analyzeBehaviorWithAI(aiService: AIGatewayService, events: UXEvent[], page: string, element: string): Promise<Insight[]> {
+  try {
+    const prompt = `
+You are Dr. Alex Chen, a senior UX behavior analyst. Analyze this user behavior data for friction points:
+
+Context: Users interacting with "${element}" on "${page}" page
+
+Events:
+${events.map(e => `- Session ${e.sessionId}: ${e.clickCount} clicks on "${e.element}" (rage: ${e.rage})`).join('\n')}
+
+Identify specific UX friction points and provide insights in this JSON format:
+[
+  {
+    "issue": "specific problem description",
+    "evidence": "behavioral evidence from data", 
+    "severity": "CRITICAL|HIGH|MEDIUM|LOW",
+    "element": "problematic element",
+    "affectedUsers": number,
+    "recommendation": "specific improvement suggestion",
+    "priorityScore": 1-10
+  }
+]`;
+
+    const response = await aiService.generateCompletion('You are Dr. Alex Chen, a senior UX behavior analyst specializing in user friction identification.', prompt);
+    
+    try {
+      const insights = JSON.parse(response);
+      return insights.map((insight: any) => ({
+        issue: insight.issue || 'Behavioral issue detected',
+        evidence: insight.evidence || 'AI analysis of user events',
+        severity: insight.severity || 'MEDIUM',
+        element: insight.element || element,
+        affectedUsers: insight.affectedUsers || 0,
+        recommendation: insight.recommendation,
+        priorityScore: insight.priorityScore || 5
+      }));
+    } catch {
+      // Fallback to basic insight if JSON parsing fails
+      return [{
+        issue: 'User interaction difficulties detected',
+        evidence: `Analysis of ${events.length} user events on ${page}`,
+        severity: 'MEDIUM',
+        element,
+        affectedUsers: new Set(events.map(e => e.sessionId)).size,
+        recommendation: 'Investigate user flow and interface clarity',
+        priorityScore: 5
+      }];
+    }
+    
+  } catch (error) {
+    logger.warn(`AI behavior analysis failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    return [];
+  }
 }
 
 // Extend the Insight interface to include additional analysis fields

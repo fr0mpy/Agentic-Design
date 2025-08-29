@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { PipelineContext, UXEvent, StageFunction } from '../../types';
+import { PipelineContext, StageFunction, UXEvent } from '../../types';
 import { logger } from '../../utils/logger';
 
 interface FullStoryConfig {
@@ -45,8 +45,22 @@ interface FullStoryExportResponse {
 //   properties?: Record<string, any>;
 // }
 
-export const ingestFullStoryData: StageFunction = async (context: PipelineContext, config?: FullStoryConfig): Promise<PipelineContext> => {
-  if (!config?.apiKey || !config?.orgId) {
+/**
+ * UXR Insight Agent Report Stage
+ *
+ * Observes FullStory session data in real-time, focusing on specific page sections
+ * like Sportsbook > Home Page > Featured Matches Section. Uses rage click analysis
+ * and scroll depth heatmaps on mobile devices to identify user friction points.
+ *
+ * Report Output:
+ * - Observed FullStory session data patterns
+ * - Rage click analysis results
+ * - Scroll depth engagement metrics
+ * - User abandonment patterns within 6s of landing
+ * - Specific recommendations for design improvements
+ */
+export const runUxrInsightReport: StageFunction = async (context: PipelineContext, config?: any, _options?: any): Promise<PipelineContext> => {
+  if (!config?.fullstory?.apiKey || !config?.fullstory?.orgId) {
     throw new Error('FullStory API configuration missing. Please check FULLSTORY_API_KEY and FULLSTORY_ORG_ID in environment.');
   }
 
@@ -58,16 +72,16 @@ export const ingestFullStoryData: StageFunction = async (context: PipelineContex
     };
 
     let events: UXEvent[] = [];
-    
+
     // Check if segmentId is provided for export API (and not a placeholder)
     if (config.segmentId && config.segmentId !== 'your_segment_id_optional') {
       logger.info(`Using FullStory Segment Export API with segment: ${config.segmentId}`);
       const segmentRequest = buildSegmentExportRequest(timeframe, config.segmentId, config.filters);
       logger.info(`Creating FullStory segment export for timeframe: ${timeframe.start} to ${timeframe.end}`);
-      
+
       const exportResponse = await createSegmentExport(config, segmentRequest);
       logger.info(`Export created with operation ID: ${exportResponse.operationId}`);
-      
+
       // Poll for completion and download data
       events = await pollAndDownloadExport(config, exportResponse.operationId);
     } else {
@@ -75,11 +89,11 @@ export const ingestFullStoryData: StageFunction = async (context: PipelineContex
       logger.warn('No segmentId provided. FullStory Segment Export requires pre-configured segments.');
       logger.info('💡 To use real FullStory data, configure a segment in your FullStory dashboard and add FULLSTORY_SEGMENT_ID to your .env');
       logger.info('Using mock data for now...');
-      
+
       // Return mock data
       events = [];
     }
-    
+
     // Extract page and element information from events
     const { page, element } = extractPageAndElement(events, config.filters);
 
@@ -110,7 +124,7 @@ export const ingestFullStoryData: StageFunction = async (context: PipelineContex
     if (error instanceof Error) {
       // Log the detailed error message from the API
       logger.error(`FullStory data ingestion failed: ${error.message}`);
-      
+
       // Provide helpful context based on error type
       if (error.message.includes('401')) {
         logger.info('💡 Check that your FULLSTORY_API_KEY is correct and has not expired');
@@ -139,7 +153,7 @@ function buildSegmentExportRequest(timeframe: { start: string; end: string }, se
     },
     fields: [
       'SessionId',
-      'EventStart', 
+      'EventStart',
       'EventType',
       'PageUrl',
       'Selector',
@@ -154,7 +168,7 @@ function buildSegmentExportRequest(timeframe: { start: string; end: string }, se
 
 async function createSegmentExport(config: FullStoryConfig, segmentRequest: FullStorySegmentExportRequest): Promise<FullStoryExportResponse> {
   const url = `https://api.fullstory.com/v1/segments/${segmentRequest.segmentId}/exports`;
-  
+
   const headers = {
     'Authorization': `Basic ${Buffer.from(config.apiKey + ':').toString('base64')}`,
     'Content-Type': 'application/json'
@@ -163,7 +177,7 @@ async function createSegmentExport(config: FullStoryConfig, segmentRequest: Full
   try {
     logger.info(`Creating segment export at: ${url}`);
     logger.info(`Request: ${JSON.stringify(segmentRequest, null, 2)}`);
-    
+
     const response = await axios.post(url, segmentRequest, { headers });
     return response.data;
   } catch (error) {
@@ -171,9 +185,9 @@ async function createSegmentExport(config: FullStoryConfig, segmentRequest: Full
       const status = error.response?.status;
       const statusText = error.response?.statusText;
       const errorData = error.response?.data;
-      
+
       let errorMessage = `FullStory Segments API error (${status}): ${statusText}`;
-      
+
       if (errorData) {
         if (typeof errorData === 'string') {
           errorMessage += ` - ${errorData}`;
@@ -185,13 +199,13 @@ async function createSegmentExport(config: FullStoryConfig, segmentRequest: Full
           errorMessage += ` - ${JSON.stringify(errorData)}`;
         }
       }
-      
+
       logger.info(`Request URL: ${url}`);
       logger.info(`Request body: ${JSON.stringify(segmentRequest)}`);
-      
+
       throw new Error(errorMessage);
     }
-    
+
     throw error;
   }
 }
@@ -204,7 +218,7 @@ async function pollAndDownloadExport(_config: FullStoryConfig, operationId: stri
   logger.info('   3. Download the export when ready');
   logger.info('');
   logger.warn('⚠️  For demo purposes, returning mock data. Full implementation requires polling.');
-  
+
   // Return mock data for now - in a real implementation, you'd poll the operation status
   return [
     {
@@ -231,16 +245,16 @@ async function pollAndDownloadExport(_config: FullStoryConfig, operationId: stri
 //   try {
 //     logger.info('Downloading export data...');
 //     const response = await axios.get(exportUrl);
-//     
+//
 //     // Parse CSV or JSON data depending on format
 //     const rawData = response.data;
-//     
+//
 //     if (typeof rawData === 'string') {
 //       // Assume CSV format, parse it
 //       const lines = rawData.split('\n');
 //       const headers = lines[0]?.split(',') || [];
 //       const events: UXEvent[] = [];
-//       
+//
 //       for (let i = 1; i < lines.length; i++) {
 //         const line = lines[i];
 //         if (line.trim()) {
@@ -249,14 +263,14 @@ async function pollAndDownloadExport(_config: FullStoryConfig, operationId: stri
 //           if (event) events.push(event);
 //         }
 //       }
-//       
+//
 //       logger.info(`Parsed ${events.length} events from CSV data`);
 //       return events;
 //     } else if (Array.isArray(rawData)) {
 //       // JSON array format
 //       return rawData.map(transformFullStoryEvent);
 //     }
-//     
+//
 //     throw new Error('Unknown export data format');
 //   } catch (error) {
 //     logger.error(`Failed to download export data: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -271,7 +285,7 @@ async function pollAndDownloadExport(_config: FullStoryConfig, operationId: stri
 //     headers.forEach((header, index) => {
 //       row[header] = values[index] || '';
 //     });
-//     
+//
 //     return {
 //       sessionId: row['SessionId'] || '',
 //       timestamp: row['EventStart'] || '',
@@ -288,7 +302,7 @@ async function pollAndDownloadExport(_config: FullStoryConfig, operationId: stri
 
 // function transformFullStoryEvent(fsEvent: FullStorySegmentEvent): UXEvent {
 //   // Detect rage clicks by checking event type
-//   const isRage = fsEvent.EventType === 'rage' || 
+//   const isRage = fsEvent.EventType === 'rage' ||
 //     fsEvent.CustomEventName?.toLowerCase().includes('rage') || false;
 
 //   return {
@@ -315,7 +329,7 @@ function extractPageAndElement(events: UXEvent[], filters?: FullStoryConfig['fil
     acc[url] = (acc[url] || 0) + 1;
     return acc;
   }, {} as Record<string, number>);
-  
+
   const mostCommonPage = Object.entries(pageCounts)
     .sort(([,a], [,b]) => b - a)[0]?.[0] || 'Unknown page';
 

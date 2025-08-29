@@ -97,9 +97,9 @@
       }
     },
     {
-      "label": "🔧 Run Stage: FullStory Ingest (Mock)",
+      "label": "🔍 Run Stage: UXR Insight Report (Mock)",
       "type": "shell",
-      "command": "npm run stage:run fullstory-ingest -- --mock",
+      "command": "npm run stage:run uxr-insight-report -- --mock",
       "group": "test",
       "presentation": {
         "echo": true,
@@ -109,9 +109,9 @@
       }
     },
     {
-      "label": "🔧 Run Stage: FullStory Ingest (Live)",
+      "label": "🔍 Run Stage: UXR Insight Report (Live)",
       "type": "shell",
-      "command": "npm run stage:run fullstory-ingest",
+      "command": "npm run stage:run uxr-insight-report",
       "group": "test",
       "presentation": {
         "echo": true,
@@ -121,9 +121,57 @@
       }
     },
     {
-      "label": "🔧 Run Stage: Analyze Behavior",
+      "label": "🧠 Run Stage: UXR Insight Analysis",
       "type": "shell",
-      "command": "npm run stage:run analyze-behavior -- --mock",
+      "command": "npm run stage:run uxr-insight-analysis -- --mock",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🎨 Run Stage: Design Agent",
+      "type": "shell",
+      "command": "npm run stage:run design-agent -- --mock",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🛠️ Run Stage: Output Design Agent",
+      "type": "shell",
+      "command": "npm run stage:run output-design-agent -- --mock",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "👥 Run Stage: UXR Survey Agent",
+      "type": "shell",
+      "command": "npm run stage:run uxr-survey-agent -- --mock",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🎯 Run Stage: UXR Decision Agent",
+      "type": "shell",
+      "command": "npm run stage:run uxr-decision-agent -- --mock",
       "group": "test",
       "presentation": {
         "echo": true,
@@ -149,6 +197,42 @@
       "label": "🎯 Run From Stage: Analyze Behavior",
       "type": "shell",
       "command": "npm run stage:run-from analyze-behavior -- --mock",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🎯 Run From Stage: Design Generation",
+      "type": "shell",
+      "command": "npm run stage:run-from design-generation -- --mock",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🚀 Run All Stages (Live)",
+      "type": "npm",
+      "script": "stage:run-all",
+      "group": "test",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🔍 Pipeline Health Check",
+      "type": "npm",
+      "script": "dev:health",
       "group": "test",
       "presentation": {
         "echo": true,

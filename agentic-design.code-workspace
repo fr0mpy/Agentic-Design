@@ -153,6 +153,31 @@
 					"focus": false,
 					"panel": "shared"
 				}
+			},
+			{
+				"label": "📋 List Pipeline Stages",
+				"type": "npm",
+				"script": "stage:list",
+				"group": "test",
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": true,
+					"panel": "shared"
+				}
+			},
+			{
+				"label": "🚀 Run All Stages (Mock)",
+				"type": "npm",
+				"script": "stage:run-all",
+				"args": ["--", "--mock"],
+				"group": "test",
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": true,
+					"panel": "shared"
+				}
 			}
 		]
 	},
@@ -184,6 +209,68 @@
 				"program": "${workspaceFolder}/src/index.ts",
 				"args": [
 					"test"
+				],
+				"runtimeArgs": [
+					"-r",
+					"tsx/cjs"
+				],
+				"console": "integratedTerminal",
+				"internalConsoleOptions": "neverOpen",
+				"env": {
+					"NODE_ENV": "development"
+				}
+			},
+			{
+				"name": "📋 Debug Stage List",
+				"type": "node",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/index.ts",
+				"args": [
+					"stage",
+					"list"
+				],
+				"runtimeArgs": [
+					"-r",
+					"tsx/cjs"
+				],
+				"console": "integratedTerminal",
+				"internalConsoleOptions": "neverOpen",
+				"env": {
+					"NODE_ENV": "development"
+				}
+			},
+			{
+				"name": "🚀 Debug All Stages (Mock)",
+				"type": "node",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/index.ts",
+				"args": [
+					"stage",
+					"run-all",
+					"--mock",
+					"--verbose"
+				],
+				"runtimeArgs": [
+					"-r",
+					"tsx/cjs"
+				],
+				"console": "integratedTerminal",
+				"internalConsoleOptions": "neverOpen",
+				"env": {
+					"NODE_ENV": "development"
+				}
+			},
+			{
+				"name": "🎨 Debug Design Generation Stage",
+				"type": "node",
+				"request": "launch",
+				"program": "${workspaceFolder}/src/index.ts",
+				"args": [
+					"stage",
+					"run",
+					"design-generation",
+					"--mock",
+					"--verbose"
 				],
 				"runtimeArgs": [
 					"-r",
